@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Recueil des textes juridiques de l'Autorité de Régulation des Jeux de Hasard de Côte d'Ivoire — édition 2026">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Textes ARJH">
+<title>Recueil des textes juridiques — Autorité de Régulation des Jeux de Hasard</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 42%,#2b2b2b 0%,#121212 55%,#000 100%);color:#FCFBF7;font-family:Segoe UI,Arial,sans-serif;overflow:hidden}
+#stage{position:absolute;left:0;right:0;top:0;bottom:64px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#book{position:relative;flex:none;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+body.grabbing,body.grabbing #book{cursor:grabbing}
+.pg{position:absolute;top:0;height:100%;background:#FCFBF7 center/100% 100% no-repeat}
+.pg::after,#flap::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.pg.empty{background:transparent!important;box-shadow:none!important}
+.pg.empty::after{display:none}
+#lp,#rp{box-shadow:0 2px 3px rgba(0,0,0,.35),0 20px 46px rgba(0,0,0,.55)}
+.stack{position:absolute;top:1px;pointer-events:none;box-shadow:0 2px 3px rgba(0,0,0,.35),0 20px 46px rgba(0,0,0,.5)}
+#sl{background:repeating-linear-gradient(90deg,#f6f3ea 0 1px,#cdc7b6 1px 2px);border-radius:3px 0 0 3px}
+#sr{background:repeating-linear-gradient(90deg,#cdc7b6 0 1px,#f6f3ea 1px 2px);border-radius:0 3px 3px 0}
+.gut{position:absolute;top:0;height:100%;pointer-events:none}
+#gl{background:linear-gradient(to left,rgba(0,0,0,.30),rgba(0,0,0,.11) 3%,rgba(255,255,255,.07) 7%,rgba(0,0,0,0) 15%,rgba(0,0,0,0) 94%,rgba(0,0,0,.05))}
+#gr{background:linear-gradient(to right,rgba(0,0,0,.30),rgba(0,0,0,.11) 3%,rgba(255,255,255,.07) 7%,rgba(0,0,0,0) 15%,rgba(0,0,0,0) 94%,rgba(0,0,0,.05))}
+#under,#front{display:none}
+#flapWrap{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 9px rgba(0,0,0,.30))}
+#flap{position:absolute;top:0;height:100%;transform-origin:0 0;display:none;background:#FCFBF7 center/100% 100% no-repeat}
+#fx{position:absolute;left:0;top:0;pointer-events:none}
+#bar{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.85);padding:0 12px}
+#bar button{background:#95B83C;color:#0C3B26;border:0;border-radius:8px;height:38px;min-width:44px;padding:0 12px;font-weight:700;font-size:15px;cursor:pointer}
+#bar button:hover{background:#a9c95a}
+#bar button:disabled{opacity:.35;cursor:default}
+#bar input{width:58px;height:36px;border-radius:8px;border:0;text-align:center;font-size:15px;font-weight:700;color:#0C3B26}
+#bar .lbl{font-size:14px;opacity:.85}
+#net{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-8px);background:rgba(28,28,28,.94);color:#fff;font-size:14px;padding:9px 16px;border-radius:20px;box-shadow:0 6px 20px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;z-index:30;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+#net.on{opacity:1;transform:translate(-50%,0)}
+#inst{display:none}
+#bar{padding-bottom:env(safe-area-inset-bottom)}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;overflow:auto;z-index:20;cursor:zoom-out}
+#zoom img{display:block;margin:24px auto;max-width:min(1000px,96vw);box-shadow:0 10px 40px rgba(0,0,0,.6)}
+@media (max-width:560px){#bar{gap:5px;padding:0 5px}#bar .lbl.t,#first,#last{display:none}#bar button{min-width:36px;padding:0 8px;font-size:14px}#bar input{width:48px}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="book">
+<div class="stack" id="sl"></div><div class="stack" id="sr"></div>
+<div class="pg" id="lp"></div><div class="pg" id="rp"></div>
+<div class="pg" id="under"></div>
+<div class="gut" id="gl"></div><div class="gut" id="gr"></div>
+<div class="pg" id="front"></div>
+<div id="flapWrap"><div id="flap"></div></div>
+<canvas id="fx"></canvas>
+</div></div>
+<div id="bar">
+<button id="first" title="Couverture">«</button>
+<button id="prev" title="Précédent">‹</button>
+<span class="lbl t">Page</span><input id="pgn" type="number" min="1" aria-label="Numéro de page"><span class="lbl" id="tot"></span>
+<button id="next" title="Suivant">›</button>
+<button id="last" title="Quatrième de couverture">»</button>
+<button id="zbtn" title="Agrandir">Zoom</button>
+<button id="snd" title="Son des pages">🔊</button>
+<button id="inst" title="Installer le livre sur cet appareil">Installer</button>
+<button id="fs" title="Plein écran">⛶</button>
+</div>
+<div id="zoom" title="Fermer"></div>
+<div id="net" role="status"></div>
+<script>
+const P = ["pages/001.jpg", "pages/002.jpg", "pages/003.jpg", "pages/004.jpg", "pages/005.jpg", "pages/006.jpg", "pages/007.jpg", "pages/008.jpg", "pages/009.jpg", "pages/010.jpg", "pages/011.jpg", "pages/012.jpg", "pages/013.jpg", "pages/014.jpg", "pages/015.jpg", "pages/016.jpg", "pages/017.jpg", "pages/018.jpg", "pages/019.jpg", "pages/020.jpg", "pages/021.jpg", "pages/022.jpg", "pages/023.jpg", "pages/024.jpg", "pages/025.jpg", "pages/026.jpg", "pages/027.jpg", "pages/028.jpg", "pages/029.jpg", "pages/030.jpg", "pages/031.jpg", "pages/032.jpg", "pages/033.jpg", "pages/034.jpg", "pages/035.jpg", "pages/036.jpg", "pages/037.jpg", "pages/038.jpg", "pages/039.jpg", "pages/040.jpg", "pages/041.jpg", "pages/042.jpg", "pages/043.jpg", "pages/044.jpg", "pages/045.jpg", "pages/046.jpg", "pages/047.jpg", "pages/048.jpg", "pages/049.jpg", "pages/050.jpg", "pages/051.jpg", "pages/052.jpg", "pages/053.jpg", "pages/054.jpg", "pages/055.jpg", "pages/056.jpg", "pages/057.jpg", "pages/058.jpg", "pages/059.jpg", "pages/060.jpg", "pages/061.jpg", "pages/062.jpg", "pages/063.jpg", "pages/064.jpg", "pages/065.jpg", "pages/066.jpg", "pages/067.jpg", "pages/068.jpg", "pages/069.jpg", "pages/070.jpg", "pages/071.jpg", "pages/072.jpg", "pages/073.jpg", "pages/074.jpg", "pages/075.jpg", "pages/076.jpg", "pages/077.jpg", "pages/078.jpg", "pages/079.jpg", "pages/080.jpg", "pages/081.jpg", "pages/082.jpg", "pages/083.jpg", "pages/084.jpg", "pages/085.jpg", "pages/086.jpg", "pages/087.jpg", "pages/088.jpg", "pages/089.jpg", "pages/090.jpg", "pages/091.jpg", "pages/092.jpg", "pages/093.jpg", "pages/094.jpg", "pages/095.jpg", "pages/096.jpg", "pages/097.jpg", "pages/098.jpg", "pages/099.jpg", "pages/100.jpg", "pages/101.jpg", "pages/102.jpg", "pages/103.jpg", "pages/104.jpg", "pages/105.jpg", "pages/106.jpg", "pages/107.jpg", "pages/108.jpg", "pages/109.jpg", "pages/110.jpg", "pages/111.jpg", "pages/112.jpg", "pages/113.jpg", "pages/114.jpg", "pages/115.jpg", "pages/116.jpg", "pages/117.jpg", "pages/118.jpg", "pages/119.jpg", "pages/120.jpg", "pages/121.jpg", "pages/122.jpg", "pages/123.jpg", "pages/124.jpg", "pages/125.jpg", "pages/126.jpg", "pages/127.jpg", "pages/128.jpg", "pages/129.jpg", "pages/130.jpg", "pages/131.jpg", "pages/132.jpg", "pages/133.jpg", "pages/134.jpg", "pages/135.jpg", "pages/136.jpg", "pages/137.jpg", "pages/138.jpg", "pages/139.jpg", "pages/140.jpg", "pages/141.jpg", "pages/142.jpg", "pages/143.jpg", "pages/144.jpg", "pages/145.jpg", "pages/146.jpg", "pages/147.jpg", "pages/148.jpg", "pages/149.jpg", "pages/150.jpg", "pages/151.jpg", "pages/152.jpg"];
+const N = P.length, RATIO = 1277 / 900;
+const $ = id => document.getElementById(id);
+const book = $('book'), lp = $('lp'), rp = $('rp'), under = $('under'), front = $('front'), flap = $('flap'), gl = $('gl'), gr = $('gr'), sl = $('sl'), sr = $('sr');
+const cv = $('fx'), cx = cv.getContext('2d');
+let W = 0, H = 0, single = false, cur = 1, st = null, raf = 0, drag = null, queue = 0;
+// cur: in spread mode, the right-hand page of the open spread (1 = cover alone, N+1 = back cover alone); in single mode, the page shown.
+
+const img = i => (i >= 1 && i <= N) ? `url("${P[i-1]}")` : 'none';
+function setPg(el, i){ el.style.backgroundImage = img(i); el.classList.toggle('empty', !(i >= 1 && i <= N)); }
+const add = (a, b) => ({x: a.x + b.x, y: a.y + b.y}), sub = (a, b) => ({x: a.x - b.x, y: a.y - b.y});
+const mul = (a, k) => ({x: a.x * k, y: a.y * k}), dot = (a, b) => a.x * b.x + a.y * b.y, len = a => Math.hypot(a.x, a.y);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a);
+const easeIO = t => 0.5 - 0.5 * Math.cos(Math.PI * Math.pow(t, 0.92));   // lifts gently, speeds up, settles softly
+const easeOut = t => 1 - Math.pow(1 - t, 2.6);
+
+/* ---------------- paper sound, synthesised live with Web Audio (no audio file) ---------------- */
+let AC = null, master = null, dragSnd = null, sndOn = true;
+try { sndOn = localStorage.getItem('arjhFlipSound') !== '0'; } catch (e) {}
+const bufs = {};
+function audio(){
+  if (!sndOn) return null;
+  if (!AC){
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
+    AC = new A(); master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination);
+    bufs.crisp = [0, 1, 2].map(() => paperBuf(1.6, 0.2));
+    bufs.soft = [0, 1, 2].map(() => paperBuf(1.6, 0.04));
+  }
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function paperBuf(dur, spikes){       // noise whose loudness jumps in tiny grains: the crackle of paper fibres
+  const sr = AC.sampleRate, n = Math.floor(sr * dur), b = AC.createBuffer(1, n, sr), d = b.getChannelData(0);
+  let g = 0, tgt = 0, cnt = 0, s = 0;
+  for (let i = 0; i < n; i++){
+    if (--cnt <= 0){ cnt = Math.floor(sr * rnd(0.0012, 0.011)); tgt = Math.random() < spikes ? rnd(0.65, 1) : rnd(0.1, 0.4); }
+    g += (tgt - g) * 0.02;
+    s += ((Math.random() * 2 - 1) - s) * 0.65;
+    d[i] = s * g;
+  }
+  return b;
+}
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function src(buf, rate){ const s = AC.createBufferSource(); s.buffer = buf; s.playbackRate.value = rate || 1; return s; }
+function filt(type, f, q){ const x = AC.createBiquadFilter(); x.type = type; x.frequency.value = f; if (q) x.Q.value = q; return x; }
+function panner(p){ if (!AC.createStereoPanner) return AC.createGain(); const x = AC.createStereoPanner(); x.pan.value = p; return x; }
+function chain(...n){ for (let i = 0; i < n.length - 1; i++) n[i].connect(n[i + 1]); return n[n.length - 1]; }
+function sGrab(side){            // fingers take the sheet: a short crisp crinkle
+  const a = audio(); if (!a) return; const t = a.currentTime;
+  const s = src(pick(bufs.crisp), rnd(0.9, 1.2)), g = a.createGain();
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(rnd(0.25, 0.38), t + 0.008); g.gain.exponentialRampToValueAtTime(0.001, t + rnd(0.09, 0.15));
+  chain(s, filt('highpass', 2000), filt('bandpass', rnd(4200, 6000), 0.9), g, panner(0.4 * side), master);
+  s.start(t, rnd(0, 1.2)); s.stop(t + 0.18);
+}
+function sLand(delay, side, vol){  // the sheet lands on the others: soft air thud + light paper tick
+  const a = audio(); if (!a) return; const t = a.currentTime + delay, p = panner(-0.35 * side); p.connect(master);
+  const s = src(pick(bufs.soft), rnd(0.9, 1.1)), g = a.createGain();
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.6 * vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + rnd(0.1, 0.15));
+  chain(s, filt('lowpass', rnd(800, 1200)), g, p); s.start(t, rnd(0, 1.2)); s.stop(t + 0.18);
+  const s2 = src(pick(bufs.crisp), 1.1), g2 = a.createGain();
+  g2.gain.setValueAtTime(0.0001, t); g2.gain.linearRampToValueAtTime(0.16 * vol, t + 0.004); g2.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+  chain(s2, filt('highpass', 3500), g2, p); s2.start(t, rnd(0, 1.2)); s2.stop(t + 0.08);
+}
+function sTurn(ms, side, grab){   // the sheet sweeps through the air, from one side to the other
+  const a = audio(); if (!a) return; const t = a.currentTime, d = ms / 1000;
+  if (grab) sGrab(side);
+  const s = src(pick(bufs.soft), rnd(0.85, 1.15)), bp = filt('bandpass', 1400, 0.7), g = a.createGain(), p = panner(0.45 * side);
+  bp.frequency.setValueAtTime(1200, t); bp.frequency.linearRampToValueAtTime(rnd(2800, 4000), t + d * 0.45); bp.frequency.linearRampToValueAtTime(1700, t + d);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.2, t + d * 0.2); g.gain.linearRampToValueAtTime(rnd(0.28, 0.36), t + d * 0.55);
+  g.gain.linearRampToValueAtTime(0.07, t + d * 0.9); g.gain.linearRampToValueAtTime(0.0001, t + d + 0.05);
+  if (p.pan){ p.pan.setValueAtTime(0.45 * side, t); p.pan.linearRampToValueAtTime(-0.45 * side, t + d); }
+  chain(s, filt('highpass', 450), bp, g, p, master);
+  s.start(t, rnd(0, 0.5)); s.stop(t + d + 0.1);
+  sLand(d * 0.94, side, 1);
+}
+function sDragStart(side){        // continuous rubbing while the hand drags the sheet
+  const a = audio(); if (!a || dragSnd) return;
+  const s = src(pick(bufs.crisp), 1); s.loop = true;
+  const bp = filt('bandpass', 2600, 0.8), g = a.createGain(); g.gain.value = 0;
+  chain(s, filt('highpass', 600), bp, g, panner(0.35 * side), master); s.start();
+  dragSnd = {s, g, bp};
+}
+function sDragSpeed(v){
+  if (!dragSnd) return; const t = AC.currentTime;
+  dragSnd.g.gain.setTargetAtTime(Math.min(0.26, v * 0.13), t, 0.04);
+  dragSnd.bp.frequency.setTargetAtTime(1900 + Math.min(3200, v * 1700), t, 0.05);
+}
+function sDragStop(){ if (!dragSnd) return; const {s, g} = dragSnd, t = AC.currentTime; g.gain.setTargetAtTime(0, t, 0.05); s.stop(t + 0.35); dragSnd = null; }
+function setSnd(on){
+  sndOn = on; $('snd').textContent = on ? '🔊' : '🔇'; $('snd').title = on ? 'Couper le son des pages' : 'Activer le son des pages';
+  try { localStorage.setItem('arjhFlipSound', on ? '1' : '0'); } catch (e) {}
+  if (!on) sDragStop(); else audio();
+}
+
+/* ---------------- geometry ---------------- */
+function clip(poly, f){            // keep the part where f(p) >= 0
+  const out = [];
+  for (let i = 0; i < poly.length; i++){
+    const a = poly[i], b = poly[(i + 1) % poly.length], fa = f(a), fb = f(b);
+    if (fa >= 0) out.push(a);
+    if ((fa >= 0) !== (fb >= 0)){ const t = fa / (fa - fb); out.push({x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t}); }
+  }
+  return out;
+}
+const poly = (pts, o) => pts.length ? 'polygon(' + pts.map(p => `${(p.x - o).toFixed(2)}px ${p.y.toFixed(2)}px`).join(',') + ')' : 'polygon(0 0,0 0,0 0)';
+const path = pts => { cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(p.x, p.y) : cx.moveTo(p.x, p.y)); cx.closePath(); };
+
+function layout(){
+  single = innerWidth < 760 || innerWidth / innerHeight < 1.05;
+  const avH = innerHeight - 64 - 40, avW = innerWidth - 44;
+  H = Math.floor(Math.min(avH, (single ? avW : avW / 2) * RATIO)); W = Math.floor(H / RATIO);
+  book.style.width = 2 * W + 'px'; book.style.height = H + 'px';
+  book.style.transform = single ? `translateX(${-W / 2}px)` : '';
+  for (const el of [lp, rp, under, front, flap]) el.style.width = W + 'px';
+  rp.style.left = W + 'px';
+  gl.style.left = 0; gl.style.width = W + 'px'; gr.style.left = W + 'px'; gr.style.width = W + 'px';
+  for (const s of [sl, sr]) s.style.height = (H - 2) + 'px';
+  const d = devicePixelRatio || 1;
+  cv.width = 2 * W * d; cv.height = H * d; cv.style.width = 2 * W + 'px'; cv.style.height = H + 'px';
+  cx.setTransform(d, 0, 0, d, 0, 0);
+  if (single && cur > N) cur = N;
+  if (!single) cur = cur === 1 ? 1 : (cur % 2 === 0 ? cur + 1 : cur);
+  cancel(); draw();
+}
+
+function stacks(){                 // the thickness of the pages already read / still to read
+  const T = Math.max(4, Math.round(W * 0.026));
+  const left = single ? 0 : (cur >= 3 ? (cur - 1) / N : 0), right = cur <= N ? (N - cur + 1) / N : 0;
+  const tl = left ? Math.max(2, Math.round(T * left)) : 0, tr = right ? Math.max(2, Math.round(T * right)) : 0;
+  sl.style.display = tl ? '' : 'none'; sl.style.left = -tl + 'px'; sl.style.width = tl + 'px';
+  sr.style.display = tr ? '' : 'none'; sr.style.left = 2 * W + 'px'; sr.style.width = tr + 'px';
+}
+function draw(){
+  if (single){ setPg(lp, 0); setPg(rp, cur); gl.style.display = 'none'; gr.style.display = 'none'; }
+  else {
+    setPg(lp, cur >= 3 ? cur - 1 : 0); setPg(rp, cur <= N ? cur : 0);
+    gl.style.display = cur >= 3 ? '' : 'none'; gr.style.display = cur <= N ? '' : 'none';
+  }
+  stacks(); preload();
+  const shown = single ? cur : (cur >= 3 ? cur - 1 : 1);
+  $('pgn').value = Math.min(N, shown); $('tot').textContent = '/ ' + N;
+  $('prev').disabled = $('first').disabled = !can(-1);
+  $('next').disabled = $('last').disabled = !can(1);
+}
+const pre = {};
+function preload(){                // decode the pages around the open spread so a turn never waits
+  for (let i = cur - 4; i <= cur + 5; i++) if (i >= 1 && i <= N && !pre[i]){
+    const im = new Image(); im.src = P[i - 1]; if (im.decode) im.decode().catch(() => {}); pre[i] = im;
+  }
+}
+function can(dir){ return single ? (dir > 0 ? cur < N : cur > 1) : (dir > 0 ? cur <= N - 1 : cur >= 3); }
+
+// A flip in progress. side +1: the sheet on the right turns to the left; side -1: the left sheet turns to the right.
+// In single mode every flip is a right-hand sheet; going back plays the turn in reverse.
+function begin(dir, cy){
+  if (!can(dir)) return false;
+  const back = single && dir < 0, side = single ? 1 : dir;
+  st = {dir, side, cy, back,
+        C: {x: side > 0 ? 2 * W : 0, y: cy}, far: {x: side > 0 ? 0 : 2 * W, y: cy},
+        fo: side > 0 ? W : 0, oo: side > 0 ? 0 : W};
+  st.shown = st.C;
+  front.style.left = st.fo + 'px'; under.style.left = st.fo + 'px'; flap.style.left = st.oo + 'px';
+  if (single){
+    const f = back ? cur - 1 : cur, u = back ? cur : cur + 1;
+    setPg(front, f); setPg(under, u); flap.style.backgroundImage = 'none';
+    flap.style.background = 'linear-gradient(to right,#f1eee5,#FCFBF7)';
+    rp.style.visibility = 'hidden';
+  } else if (dir > 0){
+    setPg(front, cur); setPg(under, cur + 2 <= N ? cur + 2 : 0); flap.style.background = ''; setPg(flap, cur + 1);
+    rp.style.visibility = 'hidden'; gr.style.display = cur + 2 <= N ? '' : 'none';
+  } else {
+    setPg(front, cur - 1); setPg(under, cur - 3 >= 1 ? cur - 3 : 0); flap.style.background = ''; setPg(flap, cur - 2);
+    lp.style.visibility = 'hidden'; gl.style.display = cur - 3 >= 1 ? '' : 'none';
+  }
+  front.style.display = under.style.display = flap.style.display = 'block';
+  return true;
+}
+function cancel(){
+  cancelAnimationFrame(raf); raf = 0; st = null; drag = null;
+  front.style.display = under.style.display = flap.style.display = 'none';
+  lp.style.visibility = rp.style.visibility = '';
+  cx.clearRect(0, 0, 2 * W, H);
+  document.body.classList.remove('grabbing');
+}
+function finish(){
+  const d = st.dir; cancel(); cur += single ? d : 2 * d; draw();
+  if (queue > 0 && can(d)){ queue--; flip(d, true); } else queue = 0;
+}
+
+function render(M){
+  const {C, cy} = st;
+  const Bn = {x: W, y: cy}, Bf = {x: W, y: H - cy}, D = Math.hypot(W, H);
+  let v = sub(M, Bn), d = len(v); if (d > W) M = add(Bn, mul(v, W / d));       // the sheet stays attached at the spine
+  v = sub(M, Bf); d = len(v); if (d > D) M = add(Bf, mul(v, D / d));
+  st.shown = M;
+  const dd = len(sub(C, M));
+  cx.clearRect(0, 0, 2 * W, H);
+  if (dd < 0.5){ front.style.clipPath = 'none'; flap.style.clipPath = poly([], 0); return; }
+  const n = mul(sub(C, M), 1 / dd), m = mul(add(C, M), 0.5);
+  const F = [{x: st.fo, y: 0}, {x: st.fo + W, y: 0}, {x: st.fo + W, y: H}, {x: st.fo, y: H}];
+  const side = p => dot(sub(p, m), n);
+  const folded = clip(F, side), flat = clip(F, p => -side(p));
+  const R = p => sub(p, mul(n, 2 * side(p))), S = p => ({x: 2 * W - p.x, y: p.y});
+  front.style.clipPath = poly(flat, st.fo);
+  // back of the sheet: placed on the opposite half, then mapped by R∘S onto the fold
+  const o = {x: st.oo, y: 0}, T = q => R(S(q));
+  const p0 = sub(T(o), o), p1 = sub(T(add(o, {x: 1, y: 0})), o), p2 = sub(T(add(o, {x: 0, y: 1})), o);
+  flap.style.transform = `matrix(${p1.x - p0.x},${p1.y - p0.y},${p2.x - p0.x},${p2.y - p0.y},${p0.x},${p0.y})`;
+  flap.style.clipPath = poly(folded.map(S), st.oo);
+  if (folded.length < 3) return;
+  // how strongly the sheet stands off the paper: little at the start and when it is about to land
+  const lift = clamp(dd / (W * 0.22), 0, 1) * clamp(len(sub(M, st.far)) / (W * 0.35) + 0.2, 0, 1);
+  // shadow the turning sheet casts on the page beneath it
+  const L = Math.max(30, Math.min(dd * 0.55, W * 0.5));
+  cx.save(); path(folded); cx.clip();
+  let g = cx.createLinearGradient(m.x, m.y, m.x + n.x * L, m.y + n.y * L);
+  g.addColorStop(0, `rgba(0,0,0,${0.46 * lift})`); g.addColorStop(0.12, `rgba(0,0,0,${0.28 * lift})`);
+  g.addColorStop(0.45, `rgba(0,0,0,${0.08 * lift})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+  cx.fillStyle = g; cx.fillRect(0, 0, 2 * W, H); cx.restore();
+  // light and shade on the curled paper: a cylinder lit from above-left
+  const fl = folded.map(R);
+  cx.save(); path(fl); cx.clip();
+  const L2 = Math.max(40, Math.min(dd * 0.5, W * 0.7));
+  g = cx.createLinearGradient(m.x, m.y, m.x - n.x * L2, m.y - n.y * L2);
+  g.addColorStop(0, 'rgba(0,0,0,0.30)'); g.addColorStop(0.025, 'rgba(0,0,0,0.10)');
+  g.addColorStop(0.07, 'rgba(255,255,255,0.32)'); g.addColorStop(0.2, 'rgba(255,255,255,0.10)');
+  g.addColorStop(0.55, 'rgba(0,0,0,0.03)'); g.addColorStop(1, 'rgba(0,0,0,0.14)');
+  cx.fillStyle = g; cx.fillRect(0, 0, 2 * W, H); cx.restore();
+  // the still-flat part of the sheet darkens a little where it starts to rise
+  cx.save(); path(flat); cx.clip();
+  const L3 = Math.max(20, Math.min(dd * 0.35, W * 0.3));
+  g = cx.createLinearGradient(m.x, m.y, m.x - n.x * L3, m.y - n.y * L3);
+  g.addColorStop(0, `rgba(0,0,0,${0.10 * lift})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+  cx.fillStyle = g; cx.fillRect(0, 0, 2 * W, H); cx.restore();
+}
+
+function tween(from, to, ms, lift, done, ease){
+  cancelAnimationFrame(raf);
+  const t0 = performance.now(), E = ease || easeIO;
+  const step = now => {
+    const t = Math.min(1, (now - t0) / ms), e = E(t);
+    render({x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e + lift * Math.sin(Math.PI * Math.min(1, e * 1.04))});
+    if (t < 1) raf = requestAnimationFrame(step); else { raf = 0; done(); }
+  };
+  raf = requestAnimationFrame(step);
+}
+// while the hand holds the sheet, the paper follows it with a little lag, like a real sheet with some weight
+function follow(){
+  cancelAnimationFrame(raf);
+  let last = performance.now(), pos = st.shown;
+  const step = now => {
+    if (!drag || !st){ raf = 0; return; }
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    pos = add(pos, mul(sub(drag.target, pos), 1 - Math.exp(-dt / 0.06)));
+    render(pos);
+    raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+}
+function flip(dir, fast){
+  if (st && st.peek && !drag) cancel();
+  if (st){ if (st.auto && st.dir === dir && queue < 3) queue++; return; }
+  if (!begin(dir, H)) return;
+  st.auto = true;
+  const ms = fast ? rnd(480, 560) : rnd(820, 980), lift = -H * rnd(0.1, 0.2);
+  sTurn(ms, st.side, true);
+  if (st.back) tween(st.far, st.C, ms, lift, finish);
+  else tween({x: st.C.x - st.side * 2, y: H - 1 - rnd(0, H * 0.03)}, st.far, ms, lift, finish);
+}
+function go(p){
+  queue = 0; cancel(); sDragStop();
+  p = Math.max(1, Math.min(N, p | 0)); const was = cur;
+  cur = single ? p : (p === 1 ? 1 : (p % 2 === 0 ? p + 1 : p)); draw();
+  if (cur !== was){ const a = audio(); if (a){ sGrab(1); sTurn(260, cur > was ? 1 : -1, false); } }  // a quick riffle through the block
+}
+
+// pointer: drag a page by any point, peel the corner on hover, click to turn
+function local(e){ const r = book.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
+const CORNER = 90;
+book.addEventListener('pointerdown', e => {
+  audio();
+  if (raf && !(st && st.peek)) return;
+  queue = 0;
+  const p = local(e);
+  let dir = single ? 0 : (p.x >= W ? 1 : -1);
+  if (single && p.x < W) return;
+  if (st && st.peek){ cancelAnimationFrame(raf); raf = 0; st.peek = false; dir = st.dir; }
+  else if (dir !== 0){ if (!begin(dir, p.y < H / 2 ? 0 : H)) return; }
+  book.setPointerCapture(e.pointerId);
+  document.body.classList.add('grabbing');
+  drag = {start: p, base: st ? st.shown : null, target: st ? st.shown : null, dir, moved: false, t: performance.now(),
+          lp: p, lt: performance.now(), v: {x: 0, y: 0}, sp: 0};
+});
+book.addEventListener('pointermove', e => {
+  const p = local(e);
+  if (drag){
+    const now = performance.now(), dt = Math.max(1, now - drag.lt), iv = mul(sub(p, drag.lp), 1 / dt);
+    drag.v = add(mul(drag.v, 0.7), mul(iv, 0.3)); drag.sp = len(drag.v); drag.lp = p; drag.lt = now;
+    const dv = sub(p, drag.start);
+    if (!drag.moved && len(dv) > 6){
+      drag.moved = true;
+      if (drag.dir === 0){
+        if (!begin(dv.x < 0 ? 1 : -1, drag.start.y < H / 2 ? 0 : H)){ drag = null; document.body.classList.remove('grabbing'); return; }
+        drag.dir = st.dir; drag.base = st.shown;
+      }
+      if (!st.back){ sGrab(st.side); sDragStart(st.side); follow(); }
+    }
+    if (drag.moved && st && !st.back){ drag.target = add(drag.base, dv); sDragSpeed(drag.sp); }
+    return;
+  }
+  if (raf && !(st && st.peek)) return;
+  // corner peel
+  let want = null;
+  if (!single || p.x >= W){
+    for (const cy of [0, H]) for (const sx of single ? [2 * W] : [0, 2 * W]){
+      if (len(sub(p, {x: sx, y: cy})) < CORNER) want = {dir: sx > 0 ? 1 : -1, cy};
+    }
+  }
+  if (want && (!st || (st.peek && st.dir === want.dir && st.cy === want.cy))){
+    if (!st){ if (!begin(want.dir, want.cy)) return; }
+    st.peek = true;
+    cancelAnimationFrame(raf); raf = 0;
+    const v = sub(p, st.C), d = len(v), k = Math.min(1, 55 / Math.max(d, 1));
+    const target = add(st.C, mul(v, Math.max(k, 0.55)));
+    tween(st.shown, target, 160, 0, () => {}, easeOut);
+  } else if (st && st.peek){
+    st.peek = 'out';
+    tween(st.shown, st.C, 260, 0, cancel, easeOut);
+  }
+});
+function up(e){
+  if (!drag) return;
+  const d = drag; drag = null; sDragStop(); document.body.classList.remove('grabbing');
+  if (!st){ if (single && !d.moved) flip(d.start.x > 1.5 * W ? 1 : -1); return; }
+  cancelAnimationFrame(raf); raf = 0;
+  const lift = st.cy === H ? -H * 0.1 : H * 0.1;
+  if (st.back){ const ms = rnd(780, 900); sTurn(ms, -1, true); tween(st.far, st.C, ms, -H * rnd(0.1, 0.18), finish); return; }
+  const M = st.shown, vx = d.v.x;
+  const fling = st.side > 0 ? vx < -0.45 : vx > 0.45, flingBack = st.side > 0 ? vx > 0.45 : vx < -0.45;
+  const past = st.side > 0 ? M.x < (single ? 1.5 * W : W) : M.x > W;
+  const done = !d.moved || fling || (past && !flingBack);
+  if (done){
+    const dist = len(sub(st.far, M));
+    const ms = !d.moved ? rnd(780, 900) : fling ? clamp(dist / (Math.abs(vx) * 1.4), 240, 650) : clamp(dist / (2 * W) * 900, 320, 800);
+    sTurn(ms, st.side, !d.moved);
+    tween(M, st.far, ms, lift * clamp(dist / (2 * W), 0.3, 1), finish, d.moved ? easeOut : easeIO);
+  } else {
+    const dist = len(sub(st.C, M)), ms = clamp(dist / (2 * W) * 800, 220, 520);
+    sLand(ms / 1000 * 0.9, -st.side, 0.55);
+    tween(M, st.C, ms, 0, cancel, easeOut);
+  }
+}
+book.addEventListener('pointerup', up);
+book.addEventListener('pointercancel', up);
+book.addEventListener('pointerleave', () => { if (!drag && st && st.peek === true){ st.peek = 'out'; tween(st.shown, st.C, 260, 0, cancel, easeOut); } });
+
+$('next').onclick = () => flip(1);
+$('prev').onclick = () => flip(-1);
+$('first').onclick = () => go(1);
+$('last').onclick = () => go(N);
+$('pgn').onchange = e => go(+e.target.value);
+$('snd').onclick = () => setSnd(!sndOn);
+$('fs').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+const Z = $('zoom');
+$('zbtn').onclick = () => {
+  const shown = single ? [cur] : [cur - 1, cur].filter(i => i >= 1 && i <= N);
+  Z.innerHTML = shown.map(i => `<img src="${P[i-1]}" alt="Page ${i}">`).join(''); Z.style.display = 'block'; Z.scrollTop = 0;
+};
+Z.onclick = () => { Z.style.display = 'none'; Z.innerHTML = ''; };
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown'){ audio(); flip(1); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ audio(); flip(-1); }
+  if (e.key === 'Home') go(1); if (e.key === 'End') go(N);
+  if (e.key === 'Escape') Z.onclick();
+});
+addEventListener('resize', layout);
+/* ---------- offline: the whole book is stored on the device the first time it is opened ---------- */
+const net = $('net'); let netT = 0;
+function toast(msg, ms){ net.textContent = msg; net.className = 'on'; clearTimeout(netT); if (ms) netT = setTimeout(() => net.className = '', ms); }
+if ('serviceWorker' in navigator && location.protocol !== 'file:'){
+  navigator.serviceWorker.addEventListener('message', e => {
+    if (e.data && e.data.p != null) toast('Enregistrement du livre pour la lecture hors connexion… ' + Math.round(e.data.p * 100) + ' %');
+    if (e.data && e.data.ready) toast('✓ Livre enregistré : il se lit maintenant sans connexion', 4500);
+  });
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+let deferred = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('inst').style.display = ''; });
+$('inst').onclick = async () => {
+  if (deferred){ deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; $('inst').style.display = 'none'; }
+  else toast('Partager ⬆︎ puis « Sur l\'écran d\'accueil »', 6000);
+};
+addEventListener('appinstalled', () => { $('inst').style.display = 'none'; toast('✓ Livre installé sur cet appareil', 4000); });
+const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (ios && !standalone){ $('inst').style.display = ''; }
+setSnd(sndOn); if (AC === null) {}  // audio starts on the first click (browsers require a gesture)
+layout();
+// a light invitation: the corner of the cover lifts a little, then falls back
+setTimeout(() => {
+  if (st || !can(1)) return;
+  begin(1, H); st.peek = 'hint';
+  const tgt = add(st.C, {x: -W * 0.2, y: -W * 0.13});
+  tween(st.C, tgt, 650, 0, () => setTimeout(() => { if (st && st.peek === 'hint') tween(st.shown, st.C, 520, 0, cancel); }, 250));
+}, 900);
+</script>
+</body>
+</html>
